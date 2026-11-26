@@ -31,10 +31,12 @@
     }
 
     html, body { background: var(--umber); }
+    /* the atelier's light damask wall (renaissance/damask.svg), a soft light in the middle */
     .reveal-viewport {
       background:
-        radial-gradient(ellipse at 50% 38%, rgba(246,241,231,.85), rgba(246,241,231,0) 70%),
-        var(--parchment);
+        radial-gradient(ellipse 70% 60% at 50% 46%, rgba(251,247,239,.9), rgba(251,247,239,0) 75%),
+        url("../renaissance/damask.svg") 0 0 / 120px 160px,
+        var(--ivory);
     }
     /* the faint canvas grain of the atelier */
     .reveal-viewport::after {
