@@ -218,6 +218,40 @@
     .qr svg { display: block; width: 100%; height: auto; }
     .qr figcaption { font-size: 24px; }
 
+    /* readability, for a projector that washes colours out: the damask at half strength,
+       text a step heavier and darker, the small print a little larger */
+    :root { --ink-soft: #5A4838; }
+    .reveal-viewport {
+      background:
+        linear-gradient(rgba(240,233,221,.55), rgba(240,233,221,.55)),
+        radial-gradient(ellipse 70% 60% at 50% 46%, rgba(251,247,239,.9), rgba(251,247,239,0) 75%),
+        url("../renaissance/damask.svg") 0 0 / 120px 160px,
+        var(--ivory);
+    }
+    .reveal h1, .reveal h2 { font-weight: 400; }
+    .eyebrow { color: #8E6B33; font-weight: 500 !important; }
+    .small, .source { color: var(--ink-soft) !important; font-size: 19px !important; }
+    .source { font-size: 17px !important; }
+    figcaption { color: var(--ink-soft); }
+    .s1 .lead { font-weight: 400; }
+    .s1 .why { color: var(--ink-soft); font-weight: 500; }
+    .s1 .why b { color: #8E6B33; }
+    .steps li { font-weight: 500; color: var(--ink-soft); opacity: .55; }
+    .steps li.done { opacity: 1; }
+    .steps li.on { color: var(--umber); }
+    .steps .n { color: #8E6B33; border-color: rgba(142,107,51,.8); }
+    .s3 .sub { font-weight: 500; }
+    .rain span { color: var(--ink-soft); }
+    .proof li { font-weight: 500; }
+    .tag { color: var(--ink-soft); border-color: #8E6B33; }
+    .shot .when { color: #8E6B33; }
+    .shot.before .say { color: var(--ink-soft); }
+    .shot .say { font-weight: 500; }
+    .next .num { color: #8E6B33; }
+    .next li b { font-weight: 500; }
+    .next .why { color: var(--ink-soft); font-weight: 500; }
+    .end .tagline { color: var(--ink-soft); font-weight: 400; }
+
     @media print { .reveal-viewport::after { display: none; } }
   </style>
 </head>
