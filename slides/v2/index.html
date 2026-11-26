@@ -57,10 +57,6 @@
 
     .reveal p { margin: 0; line-height: 1.25; }
     .reveal em { font-style: italic; }
-    .eyebrow {
-      font: 400 17px/1 var(--caps) !important; letter-spacing: .42em; text-transform: uppercase;
-      color: var(--gold); margin-bottom: 18px !important;
-    }
     .reveal h1, .reveal h2 {
       font-family: var(--serif); font-weight: 300; color: var(--umber);
       text-transform: none; letter-spacing: -.01em; margin: 0;
@@ -218,137 +214,130 @@
 
 
     /* ======================================================================
-       Version 2, the galleria: every slide is a painting in a carved gilt
-       frame, hung on a dark damask wall in candlelight. Same content, same
-       demo logic as version 1; only the look is new.
+       Version 2, the galleria, light: the paintings of the atelier melt into
+       linen. No dark walls, no glows, no labels over the titles. Same
+       content, notes and demo logic as version 1.
        ====================================================================== */
-    :root { --wall: #1C1713; --claret: #4E1A16; }
-    html, body { background: var(--wall); }
-    .reveal-viewport {
-      background:
-        radial-gradient(ellipse 55% 65% at 50% 46%, rgba(150,96,48,.42), rgba(28,23,19,0) 72%),
-        url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='160' viewBox='0 0 120 160'%3E %3Cg fill='none' stroke='%23E6CF9C' stroke-opacity='.1' stroke-width='1.2'%3E %3Cpath d='M60 0 C90 20 90 60 60 80 C30 100 30 140 60 160'/%3E %3Cpath d='M60 0 C30 20 30 60 60 80 C90 100 90 140 60 160'/%3E %3Cpath d='M0 80 C30 100 30 140 0 160 M120 80 C90 100 90 140 120 160 M0 0 C30 20 30 60 0 80 M120 0 C90 20 90 60 120 80'/%3E %3C/g%3E %3Cg fill='%23E6CF9C' fill-opacity='.07'%3E %3Cpath d='M60 22 C68 32 70 44 60 58 C50 44 52 32 60 22Z'/%3E %3Cpath d='M60 58 C52 50 42 50 38 56 C46 56 54 58 60 58Z M60 58 C68 50 78 50 82 56 C74 56 66 58 60 58Z'/%3E %3Ccircle cx='60' cy='62' r='2.4'/%3E %3Cpath d='M0 102 C8 112 10 124 0 138 C-10 124 -8 112 0 102Z M120 102 C128 112 130 124 120 138 C110 124 112 112 120 102Z'/%3E %3Cpath d='M0 138 C8 130 18 130 22 136 C14 136 6 138 0 138Z M120 138 C112 130 102 130 98 136 C106 136 114 138 120 138Z'/%3E %3C/g%3E %3C/svg%3E") 0 0 / 120px 160px,
-        var(--wall);
-    }
-    .reveal-viewport::after { opacity: .5; }
-    .reveal .slides > section {
-      border: 28px solid transparent;
-      border-image: url("../../renaissance/frame.svg") 56 round;
-      box-shadow: 0 50px 90px -30px rgba(0,0,0,.9);
-      padding: 58px 86px 50px;
-    }
+    html, body, .reveal-viewport { background: var(--linen); }
+    .reveal-viewport::after { opacity: .3; }
+    .reveal .slides > section { padding: 70px 96px 56px; }
     .reveal .slides > section::before { display: none; }
-    /* a soft sfumato vignette inside every canvas */
-    .reveal .slides > section::after {
-      content: ""; position: absolute; inset: 0; pointer-events: none;
-      box-shadow: inset 0 0 120px rgba(42,33,26,.28);
-    }
-    .reveal .progress { height: 4px; }
+    .reveal .slides > section > * { position: relative; z-index: 1; }
+    .reveal .progress { height: 3px; background: rgba(180,143,85,.12); }
+    .reveal h2 { font-size: 88px; }
+    ::selection { background: rgba(107,42,34,.18); }
 
-    /* I · in front of Winterhalter's Empress Eugenie and her ladies, 1855 */
-    .reveal .slides > section.s1 {
-      background:
-        linear-gradient(90deg, #EFE6D6 0%, #EFE6D6 30%, rgba(239,230,214,.9) 40%, rgba(239,230,214,.55) 52%, rgba(239,230,214,.18) 64%, rgba(239,230,214,0) 76%) padding-box,
-        linear-gradient(0deg, rgba(239,230,214,.7) 0%, rgba(239,230,214,0) 22%) padding-box,
-        url("../../renaissance/art/eugenie.jpg") 100% 56% / auto 108% no-repeat padding-box,
-        #EFE6D6;
+    /* a painting behind a slide, faded into the linen by a mask */
+    .reveal .slides > section.s1::after,
+    .reveal .slides > section.s3::after,
+    .reveal .slides > section.end::after {
+      content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+      background-repeat: no-repeat;
     }
-    .s1 .grid { grid-template-columns: 1fr 400px; gap: 70px; }
+
+    /* I · Winterhalter's Empress Eugenie and her ladies, 1855, behind Flora */
+    .reveal .slides > section.s1::after {
+      background-image: url("../../renaissance/art/eugenie.jpg");
+      background-size: auto 112%; background-position: 100% 60%;
+      filter: sepia(.14) saturate(.88) brightness(1.14);
+      opacity: .72;
+      -webkit-mask-image: linear-gradient(90deg, transparent 32%, rgba(0,0,0,.55) 52%, #000 74%);
+              mask-image: linear-gradient(90deg, transparent 32%, rgba(0,0,0,.55) 52%, #000 74%);
+    }
+    .s1 .grid { grid-template-columns: 1fr 410px; gap: 70px; }
+    .s1 .lead { margin-top: 40px; }
     .s1 .portrait { text-align: center; }
-    .s1 .portrait img { filter: drop-shadow(0 34px 40px rgba(28,23,19,.7)); }
-    .s1 .portrait figcaption {
-      display: inline-block; margin-top: 18px; padding: 8px 14px 7px; color: var(--umber);
-      background: linear-gradient(180deg, #E9D3A0, #C9A86B); border-radius: 2px;
-      box-shadow: 0 6px 14px rgba(28,23,19,.35), inset 0 1px 0 rgba(255,255,255,.5); font-size: 17px;
-    }
+    .s1 .portrait img { filter: drop-shadow(0 30px 34px rgba(42,33,26,.42)); }
+    .s1 .portrait figcaption { display: inline-block; color: var(--umber); font-size: 18px; margin-top: 16px; padding: 6px 14px; background: rgba(246,241,231,.88); border-radius: 2px; }
 
-    /* II · the atelier wall: damask, candlelight behind the picture, the putti below */
+    /* II · the atelier wall: damask on parchment, the putti under the picture */
     .reveal .slides > section.s2 {
       background:
-        radial-gradient(ellipse 44% 58% at 64% 44%, rgba(255,246,222,.98), rgba(255,246,222,0) 72%) padding-box,
-        url("../../renaissance/damask.svg") 0 0 / 120px 160px padding-box,
-        linear-gradient(180deg, #ECE3D3, #DCCDB4) padding-box;
+        radial-gradient(ellipse 46% 60% at 64% 44%, rgba(251,247,239,.95), rgba(251,247,239,0) 72%),
+        url("../../renaissance/damask.svg") 0 0 / 120px 160px,
+        var(--ivory);
     }
     .s2 .screen { padding-bottom: 70px; }
     .putti { position: absolute; left: 50%; bottom: 6px; width: 300px; transform: translateX(-50%); pointer-events: none; }
+    .s2 .rec-note { margin-top: 30px; max-width: 260px; font-size: 15px !important; line-height: 1.5 !important; }
+    .steps li.done .n { background: var(--gold); border-color: var(--gold); color: var(--linen); }
 
-    /* III · a dark room under Michelangelo's two hands, the moment just before a match */
-    .reveal .slides > section.s3 {
-      color: var(--linen);
-      background:
-        linear-gradient(180deg, rgba(28,23,19,.62) 0%, rgba(28,23,19,.8) 26%, rgba(28,23,19,.95) 46%, #1C1713 70%) padding-box,
-        url("../../renaissance/art/adam.jpg") 50% 0 / 100% auto no-repeat padding-box,
-        #1C1713;
+    /* III · Michelangelo's two hands across the top, the moment just before a match */
+    .reveal .slides > section.s3::after {
+      inset: 0 0 auto 0; height: 46%;
+      background-image: url("../../renaissance/art/adam.jpg");
+      background-size: cover; background-position: 50% 44%;
+      filter: sepia(.1) brightness(1.05);
+      -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 62%, transparent 100%);
+              mask-image: linear-gradient(180deg, #000 0%, #000 62%, transparent 100%);
     }
-    .s3 .eyebrow { color: var(--gold-hi); }
-    .s3 h2 { color: var(--linen); }
-    .s3 .sub { color: var(--gold-hi); }
-    .s3 .rain b { color: var(--linen); }
-    .s3 .rain span { color: rgba(246,241,231,.7); }
-    .s3 .shoe figcaption { color: rgba(246,241,231,.75); }
-    .s3 .proof li { color: var(--linen); }
-    .s3 .tag { border-color: var(--gold-hi); color: var(--gold-hi); }
-    .s3 .tag.red { background: #8A3328; border-color: #8A3328; color: var(--linen); }
-    .s3 .tag.green { background: #5E8068; border-color: #5E8068; color: var(--linen); }
-    .s3 .glow { box-shadow: 0 0 0 3px #7FA287, 0 0 46px rgba(127,162,135,.55); }
-    .s3 .source, .s3 .source code { color: rgba(230,207,156,.75); }
-    .s3 .source code { background: rgba(246,241,231,.08); }
-    .s3 .shoe .gilt { box-shadow: 0 30px 50px -18px rgba(0,0,0,.9); }
+    .s3 .stack { box-sizing: border-box; padding-top: 300px; }
+    .s3 .body { margin-top: 0; padding-bottom: 34px; grid-template-columns: 150px 1fr 420px; gap: 50px; }
+    .s3 .rain svg { width: 70px; height: 70px; }
+    .s3 .rain b { font-size: 76px; }
+    .s3 .shoes { gap: 26px; max-width: 600px; }
+    .reveal .slides > section.s3 .source { bottom: 26px; }
+    .s3 .sub { color: var(--oxblood); }
+    .s3 .shoe .gilt { box-shadow: 0 26px 40px -18px rgba(42,33,26,.55); }
+    .s3 .mark { width: 72px; height: 72px; box-shadow: 0 8px 18px -6px rgba(42,33,26,.45); }
+    .s3 .mark svg { width: 34px; height: 34px; display: block; }
+    .s3 .mark.no { background: var(--linen); border: 2px solid var(--oxblood); }
+    .s3 .mark.yes { background: var(--gold); border: 2px solid var(--gold); }
+    .s3 .glow { box-shadow: none; border: 2px solid var(--verdigris); border-radius: 4px; }
+    .s3 .tag { background: none !important; border: 0; width: 120px; padding: 0; text-align: left; top: -3px;
+      font: 500 15px/1 var(--caps); letter-spacing: .24em; color: var(--sepia); }
+    .s3 .tag.red { color: var(--oxblood); }
+    .s3 .tag.green { color: var(--verdigris); }
 
-    /* IV · a salon hang: the two looks as framed paintings with brass plaques */
+    /* IV · two framed looks on the salon wall, with plain captions */
     .reveal .slides > section.s4 {
-      background:
-        radial-gradient(ellipse 70% 60% at 50% 52%, rgba(255,246,222,.9), rgba(255,246,222,0) 75%) padding-box,
-        url("../../renaissance/damask.svg") 0 0 / 120px 160px padding-box,
-        linear-gradient(180deg, #ECE3D3, #DCCDB4) padding-box;
+      background: url("../../renaissance/damask.svg") 0 0 / 120px 160px, var(--linen);
     }
-    .s4 .pair { margin-top: 34px; }
+    .s4 .pair { margin-top: 40px; }
     .s4 .shot { display: flex; flex-direction: column; }
     .s4 .shot img {
-      border: 22px solid transparent; border-image: url("../../renaissance/frame.svg") 56 round;
-      background: var(--linen) padding-box; box-shadow: 0 34px 50px -22px rgba(28,23,19,.75);
+      border: 18px solid transparent; border-image: url("../../renaissance/frame.svg") 56 round;
+      background: var(--linen) padding-box; box-shadow: 0 28px 44px -22px rgba(42,33,26,.6);
     }
-    .s4 .shot .when {
-      order: 2; align-self: center; margin: 18px 0 0; padding: 8px 16px 7px; color: var(--umber);
-      background: linear-gradient(180deg, #E9D3A0, #C9A86B); border-radius: 2px;
-      box-shadow: 0 6px 14px rgba(28,23,19,.3), inset 0 1px 0 rgba(255,255,255,.5);
-    }
-    .s4 .shot .say { order: 3; text-align: center; margin-top: 20px; }
-    .reveal .slides > section.s4 .source { right: auto; left: 86px; bottom: 30px; }
-    .s4 .arrow { margin-top: 0; align-self: center; transform: translateY(-60px); }
+    .s4 .shot .when { order: 2; align-self: center; margin: 16px 0 0; color: var(--sepia);
+      font: italic 400 19px/1.2 var(--serif) !important; letter-spacing: 0; text-transform: none; }
+    .s4 .shot .say { order: 3; text-align: center; margin-top: 16px; }
+    .s4 .arrow { margin-top: 0; align-self: center; transform: translateY(-70px); display: grid; place-items: center; }
+    .s4 .arrow svg { width: 64px; height: 20px; display: block; }
+    .reveal .slides > section.s4 .source { position: absolute; right: auto; left: 96px; bottom: 30px; }
 
-    /* V · a claret salon wall */
+    /* V · the same wall, the three next steps hung at their own heights */
     .reveal .slides > section.s5 {
-      color: var(--linen);
       background:
-        radial-gradient(ellipse 60% 55% at 50% 42%, rgba(160,72,58,.5), rgba(78,26,22,0) 72%) padding-box,
-        url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='160' viewBox='0 0 120 160'%3E %3Cg fill='none' stroke='%23E6CF9C' stroke-opacity='.1' stroke-width='1.2'%3E %3Cpath d='M60 0 C90 20 90 60 60 80 C30 100 30 140 60 160'/%3E %3Cpath d='M60 0 C30 20 30 60 60 80 C90 100 90 140 60 160'/%3E %3Cpath d='M0 80 C30 100 30 140 0 160 M120 80 C90 100 90 140 120 160 M0 0 C30 20 30 60 0 80 M120 0 C90 20 90 60 120 80'/%3E %3C/g%3E %3Cg fill='%23E6CF9C' fill-opacity='.07'%3E %3Cpath d='M60 22 C68 32 70 44 60 58 C50 44 52 32 60 22Z'/%3E %3Cpath d='M60 58 C52 50 42 50 38 56 C46 56 54 58 60 58Z M60 58 C68 50 78 50 82 56 C74 56 66 58 60 58Z'/%3E %3Ccircle cx='60' cy='62' r='2.4'/%3E %3Cpath d='M0 102 C8 112 10 124 0 138 C-10 124 -8 112 0 102Z M120 102 C128 112 130 124 120 138 C110 124 112 112 120 102Z'/%3E %3Cpath d='M0 138 C8 130 18 130 22 136 C14 136 6 138 0 138Z M120 138 C112 130 102 130 98 136 C106 136 114 138 120 138Z'/%3E %3C/g%3E %3C/svg%3E") 0 0 / 120px 160px padding-box,
-        var(--claret);
+        radial-gradient(ellipse 70% 60% at 50% 46%, rgba(251,247,239,.9), rgba(251,247,239,0) 75%),
+        url("../../renaissance/damask.svg") 0 0 / 120px 160px,
+        var(--ivory);
     }
-    .s5 .eyebrow { color: var(--gold-hi); }
-    .s5 h2 { color: var(--linen); }
-    .s5 .next .num { color: var(--gold-hi); }
-    .s5 .next li b { color: var(--linen); }
-    .s5 .next .why { color: rgba(246,241,231,.72); }
-    .s5 .next .pic .gilt, .s5 .next .pic .phone { box-shadow: 0 34px 50px -18px rgba(0,0,0,.85); }
+    .s5 .next .pic .gilt, .s5 .next .pic .phone { box-shadow: 0 28px 44px -20px rgba(42,33,26,.55); }
     .s5 .next li:nth-child(2) .pic { transform: translateY(-14px); }
 
-    /* the end · Botticelli's Birth of Venus */
-    .reveal .slides > section.end {
-      color: var(--linen);
-      background:
-        linear-gradient(90deg, rgba(28,23,19,.96) 0%, rgba(28,23,19,.88) 36%, rgba(28,23,19,.45) 62%, rgba(28,23,19,.12) 100%) padding-box,
-        url("../../renaissance/art/venus.jpg") 70% 40% / cover no-repeat padding-box;
+    /* the end · Botticelli's Birth of Venus, rising out of the linen */
+    .reveal .slides > section.end::after {
+      background-image: url("../../renaissance/art/venus.jpg");
+      background-size: auto 104%; background-position: 100% 50%;
+      filter: sepia(.08) brightness(1.05);
+      -webkit-mask-image: linear-gradient(90deg, transparent 30%, rgba(0,0,0,.6) 50%, #000 68%);
+              mask-image: linear-gradient(90deg, transparent 30%, rgba(0,0,0,.6) 50%, #000 68%);
     }
-    .end .grid { grid-template-columns: 1fr 340px; }
-    .end h1 { color: var(--linen); }
-    .end h1 em { color: var(--gold-hi); }
-    .end .tagline { color: rgba(246,241,231,.82); }
-    .end .url { color: var(--gold-hi); }
-    .end .small { color: rgba(246,241,231,.65) !important; }
-    .end .qr figcaption { color: var(--linen); }
-    .end .qr .gilt { box-shadow: 0 40px 60px -20px rgba(0,0,0,.9); }
-    .s2 .rec-note { margin-top: 28px; max-width: 260px; font-size: 15px !important; line-height: 1.5 !important; }
+    .end .grid { grid-template-columns: 1fr; align-content: center; }
+    .end .grid > div { max-width: 760px; }
+    .end h1 em { color: var(--oxblood); }
+    .end .try { display: flex; align-items: center; gap: 34px; margin-top: 50px; }
+    .end .try .url { margin-top: 0; white-space: nowrap; }
+    .end .qr { width: 230px; flex: none; }
+    .end .qr figcaption { margin-top: 10px; font-size: 19px; }
+    /* small text in a colour that reads on linen (gold stays for rules, frames and marks) */
+    .s1 .why b { color: var(--sepia); }
+    .steps li { opacity: .8; }
+    .steps .n { color: var(--sepia); border-color: rgba(111,91,71,.55); }
+    .next .num { color: var(--sepia); }
+    .source, .reveal .source { color: var(--sepia) !important; }
+    .s4 .shot .when { color: var(--sepia); }
 
     @media print { .reveal-viewport::after { display: none; } }
   </style>
@@ -361,7 +350,6 @@
     <section class="s1">
       <div class="grid">
       <div>
-        <p class="eyebrow">I · per chi, e perché</p>
         <h2>For whom, and why</h2>
         <p class="lead">For people who'd rather decide in <em>one click</em> than stand at the wardrobe.</p>
         <p class="why"><b>Why</b>Mornings are short, and I'm always late.</p>
@@ -390,7 +378,6 @@
     <section class="s2" id="demo-slide">
       <div class="grid">
       <div>
-        <p class="eyebrow">II · la prova</p>
         <h2>The demo</h2>
         <ol class="steps" id="steps">
           <li><span class="n">1</span><span class="t">Today's sky<i class="bar"></i></span></li>
@@ -425,7 +412,6 @@
     <!-- III ---------------------------------------------------------- -->
     <section class="s3">
       <div class="stack">
-      <p class="eyebrow">III · perché funziona</p>
       <div class="head">
         <h2>Why it works</h2>
         <p class="sub">I checked it, not the agent.</p>
@@ -439,18 +425,18 @@
           <figure class="shoe">
             <div class="gilt"><img src="../../assets/clothes/sneakers-white.jpg" alt="White sneakers"></div>
             <figcaption>white sneakers</figcaption>
-            <span class="mark no fragment" data-fragment-index="1">✕</span>
+            <span class="mark no fragment" data-fragment-index="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="#6B2A22" stroke-width="2.2" stroke-linecap="round"/></svg></span>
             <span class="fragment" data-fragment-index="2"><span class="picked fragment fade-out" data-fragment-index="3"><span>picked</span></span></span>
           </figure>
           <figure class="shoe">
             <div class="gilt"><img src="../../assets/clothes/heels-red.jpg" alt="Red heels"></div>
             <figcaption>red heels</figcaption>
-            <span class="mark no fragment" data-fragment-index="1">✕</span>
+            <span class="mark no fragment" data-fragment-index="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="#6B2A22" stroke-width="2.2" stroke-linecap="round"/></svg></span>
           </figure>
           <figure class="shoe">
             <div class="gilt"><img src="../../assets/clothes/boots-black.jpg" alt="Black boots, the only rain-proof pair"></div>
             <figcaption>black boots</figcaption>
-            <span class="mark yes fragment" data-fragment-index="1">✓</span>
+            <span class="mark yes fragment" data-fragment-index="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="#F6F1E7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
             <span class="glow fragment" data-fragment-index="3"></span>
           </figure>
         </div>
@@ -475,18 +461,17 @@
 
     <!-- IV ----------------------------------------------------------- -->
     <section class="s4">
-      <p class="eyebrow">IV · cosa ho imparato</p>
       <h2>What I learned</h2>
       <div class="pair">
         <figure class="shot before">
-          <p class="when">Settembre · the first look</p>
+          <p class="when">September · the first look</p>
           <img src="../media/before.jpg" width="1600" height="900"
                alt="The first look of Ms. Match: a pink and white board with the clothes as pinned polaroids around a photo model.">
           <p class="say">“It worked. It never felt like mine.”</p>
         </figure>
-        <div class="arrow fragment" data-fragment-index="1" aria-hidden="true">→</div>
+        <div class="arrow fragment" data-fragment-index="1" aria-hidden="true"><svg viewBox="0 0 64 20" aria-hidden="true"><path d="M2 10h58M50 3l10 7-10 7" fill="none" stroke="#B48F55" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
         <figure class="shot after fragment" data-fragment-index="1">
-          <p class="when">27 ottobre · the atelier</p>
+          <p class="when">27 October · the atelier</p>
           <img src="../media/after.jpg" width="1600" height="900"
                alt="The renaissance atelier: Flora in a carved gold frame, the forecast on the left and the look on the right, each piece in a small gold frame.">
           <p class="say">A page I <em>love</em> opening is a page I open every morning.</p>
@@ -503,7 +488,6 @@
 
     <!-- V ------------------------------------------------------------ -->
     <section class="s5">
-      <p class="eyebrow">V · e adesso</p>
       <h2>What's next</h2>
       <ol class="next">
         <li class="fragment">
@@ -534,10 +518,8 @@
       <div>
         <h1>Ms. <em>Match</em></h1>
         <p class="tagline">Let today's weather pick today's outfit.</p>
-        <p class="url">esst-prog2.github.io/ms_match/promo/</p>
-        <p class="small">Inez · free · no account · your photos stay in your browser</p>
-      </div>
-      <figure class="qr">
+        <div class="try">
+        <figure class="qr">
         <div class="gilt">
           <svg viewBox="-4 -4 41 41" role="img" aria-label="QR code for esst-prog2.github.io/ms_match/promo/" shape-rendering="crispEdges">
             <rect x="-4" y="-4" width="41" height="41" fill="#F6F1E7"/>
@@ -546,6 +528,10 @@
         </div>
         <figcaption>Try it on your phone</figcaption>
       </figure>
+        <div><p class="url">esst-prog2.github.io/ms_match/promo/</p>
+        <p class="small">Inez · free · no account · your photos stay in your browser</p></div>
+        </div>
+      </div>
       </div>
       <aside class="notes">
         <p><em>Closing · about 25 seconds</em></p>
@@ -605,7 +591,7 @@
   })();
 
   Reveal.initialize({
-    width: 1600, height: 900, margin: 0.05, minScale: 0.2, maxScale: 2.5,
+    width: 1600, height: 900, margin: 0.02, minScale: 0.2, maxScale: 2.5,
     center: false, controls: false, progress: true, slideNumber: false,
     hash: true, transition: 'fade', transitionSpeed: 'slow', backgroundTransition: 'fade',
     plugins: [RevealNotes]
