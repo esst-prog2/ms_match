@@ -90,6 +90,13 @@
 
     /* I · for whom, and why ------------------------------------------- */
     .s1 .grid { display: grid; height: 100%; grid-template-columns: 1fr 430px; gap: 90px; align-items: center; }
+    .s1 .was { position: relative; font: italic 400 46px/1 var(--serif); color: var(--sepia); margin: 6px 0 8px; }
+    .s1 .was s { text-decoration-line: line-through; text-decoration-color: var(--oxblood); text-decoration-thickness: 3px; }
+    .s1 .was svg { position: absolute; left: 172px; top: 16px; width: 116px; height: 76px; overflow: visible; }
+    .s1 .was path { fill: none; stroke: var(--oxblood); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+    .s1 h2 { font-size: 110px; }
+    .s1 h2 em { color: var(--oxblood); }
+    .s1 .what { font: italic 400 36px/1.25 var(--serif); color: var(--sepia); margin-top: 14px; }
     .s1 .lead { font: 300 54px/1.12 var(--serif); margin-top: 46px; max-width: 16ch; text-wrap: balance; }
     .s1 .lead em { color: var(--oxblood); }
     .s1 .why { font: italic 400 36px/1.25 var(--serif); color: var(--sepia); margin-top: 34px; }
@@ -264,10 +271,12 @@
       <div class="grid">
       <div>
         <p class="eyebrow">I · per chi, e perché</p>
-        <h2>For whom, and why</h2>
+        <p class="was"><s>Mismatch</s><svg viewBox="0 0 116 76" aria-hidden="true"><path d="M4 8 C 52 -2, 94 14, 100 58"/><path d="M89 49 L 100 60 L 108 45"/></svg></p>
+        <h2>Ms. <em>Match</em></h2>
+        <p class="what">an app that picks your outfit for the weather</p>
         <p class="lead">For people who'd rather decide in <em>one click</em> than stand at the wardrobe.</p>
         <p class="why"><b>Why</b>Mornings are short, and I'm always late.</p>
-        <p class="small byline"><b>Ms. Match</b> · Inez · free · no account · your photos stay in your browser</p>
+        <p class="small byline">Inez · free · no account · your photos stay in your browser</p>
       </div>
       <figure class="portrait">
         <img src="media/flora.jpg" width="506" height="722"
@@ -282,7 +291,7 @@
         <p>In the next five minutes, I'll show you how I answer that question in one click, on a rainy morning, and why you can trust that click.</p>
         <p>Maybe you remember Clueless. Cher had a computer in her closet. It put her outfits together on the screen, and when something didn't go together, it said: Mismatch. I always wanted one. So I built my own. And the name? It's that word, with a small change: Ms. Match.</p>
         <p>It's for people like me, who'd rather decide in one click.</p>
-        <p>Why? I'm not a morning person. Getting up is hard, so I'm always late. And then the wardrobe takes the last minutes I have. What goes with what? Is it warm enough? Will it rain?</p>
+        <p>Why? I'm not a morning person, so I'm always late. And I'm a Libra, so I can never decide. Two sweaters, five minutes. That's how the wardrobe takes the last minutes I have. What goes with what? Is it warm enough? Will it rain?</p>
         <p><em>(Optional, only if the room is awake:)</em> Quick show of hands: who has been late because of what to wear? <em>(wait)</em> Me too. Almost every day.</p>
         <p>So my clothes live in the app as photos. It reads the forecast and dresses a model for the day. Here, Flora, after Botticelli: three degrees and rain.</p>
         <p>So here is the one thing to remember: the weather picks the outfit, in one click, and I get my mornings back.</p>
@@ -317,7 +326,7 @@
         <p><em>II · The demo · about 80 seconds, 4 clicks</em></p>
         <p><em>(The video starts by itself and stops with the cursor on Match me.)</em></p>
         <p>This is a real run of the live app, recorded this week. First, the sky: three degrees and rain. When I open the app, Flora is already dressed for it. But maybe I want something new. So I press Match me.</p>
-        <p><strong>[click]</strong> The closet spins... Bellissima. A knit sweater, blue jeans, black boots and a red beret. It's raining, so it only picks rain-proof pieces. But I'm not in the mood for the beret. So I spin just that one piece.</p>
+        <p><strong>[click]</strong> The closet spins... Bellissima. A knit sweater, blue jeans, black boots and a red beret. It's raining, so it only picks rain-proof pieces. But I'm a Libra, so of course I change my mind. No beret today. So I spin just that one piece.</p>
         <p><strong>[click]</strong> A striped scarf: warm, and rain-proof. Perfect. So: wear it today.</p>
         <p><strong>[click]</strong> It's saved. And later I can see what I wore, in my outfit calendar.</p>
         <p><strong>[click]</strong> There it is: today, with the look. Half a minute, and I'm dressed. The weather picked the outfit, in one click.</p>
